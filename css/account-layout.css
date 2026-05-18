@@ -1,0 +1,228 @@
+/* ── Page shell ── */
+.account-page {
+  background: var(--acc-bg);
+  min-height: calc(100vh - var(--nav-h, 64px));
+  padding: 40px 24px 80px;
+}
+
+.account-container {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── Sidebar ── */
+.account-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: sticky;
+  top: 88px;
+  min-width: 0;
+  overflow: visible;
+  height: fit-content;
+}
+
+.account-sidebar > * {
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.account-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.account-avatar {
+  background: var(--acc-white);
+  border: 1px solid var(--acc-sand);
+  border-radius: var(--acc-radius);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.avatar-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--acc-black);
+  color: var(--acc-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display, 'Archivo Black', sans-serif);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.avatar-name {
+  font-family: var(--font-display, 'Archivo Black', sans-serif);
+  font-size: 14px;
+  color: var(--acc-black);
+  letter-spacing: -0.01em;
+}
+
+.avatar-email {
+  font-size: 11px;
+  color: var(--acc-mid);
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.account-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--acc-white);
+  border: 1px solid var(--acc-sand);
+  border-radius: var(--acc-radius);
+  font-family: var(--font-body, 'Archivo', sans-serif);
+  font-size: 13px;
+  color: var(--acc-mid);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  width: 100%;
+}
+
+.account-nav-item:hover {
+  color: var(--acc-black);
+  border-color: #c8c3bb;
+}
+
+.account-nav-item.active {
+  background: var(--acc-black);
+  color: var(--acc-white);
+  border-color: var(--acc-black);
+}
+
+.account-logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: transparent;
+  border: 1px solid var(--acc-sand);
+  border-radius: var(--acc-radius);
+  font-family: var(--font-body, 'Archivo', sans-serif);
+  font-size: 13px;
+  color: var(--acc-red);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: 6px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.account-logout:hover {
+  background: var(--acc-red-bg);
+  border-color: #fecaca;
+}
+
+/* ── Content area ── */
+.account-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.account-tab {
+  display: none;
+}
+
+.account-tab.active {
+  display: block;
+}
+
+/* ── Page heading ── */
+.account-eyebrow {
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--acc-mid);
+  margin-bottom: 6px;
+}
+
+.account-heading {
+  font-family: var(--font-display, 'Archivo Black', sans-serif);
+  font-size: clamp(26px, 4vw, 40px);
+  letter-spacing: -0.02em;
+  color: var(--acc-black);
+  margin-bottom: 24px;
+}
+
+/* ── Dashboard grid ── */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.dashboard-grid--wide {
+  grid-column: 1 / -1;
+}
+
+/* ── Utilities ── */
+.hidden { display: none !important; }
+
+/* ── Spinner ── */
+.account-spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Empty state ── */
+.account-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--acc-mid);
+  font-size: 14px;
+  background: var(--acc-white);
+  border: 1px solid var(--acc-sand);
+  border-radius: var(--acc-radius);
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .account-container {
+    grid-template-columns: 1fr;
+  }
+
+  .account-sidebar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .account-avatar { width: 100%; }
+  .account-nav { flex-direction: row; flex: 1; }
+  .account-nav-item { flex: 1; justify-content: center; }
+  .account-logout { width: auto; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .account-page { padding: 16px 12px 60px; }
+}

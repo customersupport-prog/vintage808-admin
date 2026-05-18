@@ -1,0 +1,93 @@
+/* ── Status badges ── */
+.order-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.order-badge--pending    { background: #fef9c3; color: #854d0e; }
+.order-badge--confirmed  { background: #dcfce7; color: #166534; }
+.order-badge--paid       { background: #dcfce7; color: #166534; }
+.order-badge--processing { background: #dbeafe; color: #1e40af; }
+.order-badge--shipped    { background: #ede9fe; color: #5b21b6; }
+.order-badge--delivered  { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+.order-badge--cancelled  { background: #fee2e2; color: #991b1b; }
+.order-badge--failed     { background: #fef2f2; color: #991b1b; }
+
+/* ── Stepper ── */
+.order-stepper {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  gap: 0;
+  border-bottom: 1px solid var(--acc-sand);
+}
+
+.ostep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ostep-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--acc-sand);
+  border: 2px solid var(--acc-sand);
+  transition: all 0.2s;
+}
+
+.ostep.done   .ostep-dot { background: var(--acc-black); border-color: var(--acc-black); }
+.ostep.active .ostep-dot { background: #e91e63; border-color: #e91e63; box-shadow: 0 0 0 3px rgba(233,30,99,0.15); }
+
+.ostep-label {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--acc-mid);
+  white-space: nowrap;
+}
+
+.ostep.done   .ostep-label,
+.ostep.active .ostep-label { color: var(--acc-black); }
+
+.ostep-line {
+  flex: 1;
+  height: 1px;
+  background: var(--acc-sand);
+  margin-bottom: 16px;
+}
+
+.ostep-line.done { background: var(--acc-black); }
+
+/* ── Tracking bar ── */
+.order-tracking-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #f9f7f4;
+  border-bottom: 1px solid var(--acc-sand);
+  font-size: 12px;
+  color: var(--acc-mid);
+}
+
+.order-tracking-bar-text { flex: 1; }
+
+.order-track-link {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--acc-black);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

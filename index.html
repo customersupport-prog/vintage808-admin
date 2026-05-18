@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vintage808 — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;600&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ══ AUTH SCREEN ══ -->
+<div id="auth-screen">
+  <div class="auth-box">
+    <div class="auth-logo">Vintage<span>808</span></div>
+    <div class="auth-sub">Admin Console</div>
+    <div class="auth-error" id="auth-error"></div>
+    <label class="auth-label" for="auth-email">Email address</label>
+    <input class="auth-input" id="auth-email" type="email" placeholder="admin@vintage808.com" autocomplete="email" />
+    <label class="auth-label" for="auth-password">Password</label>
+    <input class="auth-input" id="auth-password" type="password" placeholder="••••••••" autocomplete="current-password" />
+    <button class="auth-btn" id="auth-btn">Sign in</button>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="app" style="display:none;">
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-name">Vintage808</div>
+    <div class="sidebar-logo-sub">Admin Console</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-group-label">Analytics</div>
+    <div class="nav-item active" data-section="overview">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Overview
+    </div>
+
+    <div class="nav-group-label">Commerce</div>
+    <div class="nav-item" data-section="orders">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      Orders
+      <span class="nav-badge" id="nb-orders">—</span>
+    </div>
+
+    <div class="nav-group-label">Catalogue</div>
+    <div class="nav-item" data-section="products">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      Products
+      <span class="nav-badge" id="nb-products">—</span>
+    </div>
+
+    <div class="nav-group-label">Users</div>
+    <div class="nav-item" data-section="users">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75"/></svg>
+      Customers
+    </div>
+
+    <div class="nav-group-label">System</div>
+    <div class="nav-item" data-section="settings">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </div>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="sidebar-admin-dot"></div>
+    <div class="sidebar-admin-name" id="sidebar-admin-name">—</div>
+    <button id="logout-btn" style="margin-left:auto;background:none;border:none;cursor:pointer;color:var(--text-dim);font-family:var(--mono);font-size:10px;letter-spacing:0.06em;transition:color 0.15s;" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--text-dim)'">logout</button>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbar-title">Overview</div>
+    <div class="topbar-right">
+      <div class="topbar-search">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search anything…" id="global-search" />
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══ OVERVIEW ══ -->
+    <section class="section active" id="section-overview">
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow">Dashboard</div>
+          <div class="page-heading">Overview</div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Revenue</div>
+          <div class="stat-value" id="ov-revenue">—</div>
+          <div class="stat-sub" id="ov-revenue-sub">Loading…</div>
+          <div class="sparkline">
+            <div class="spark-bar" style="height:30%"></div><div class="spark-bar" style="height:55%"></div>
+            <div class="spark-bar" style="height:40%"></div><div class="spark-bar" style="height:70%"></div>
+            <div class="spark-bar" style="height:50%"></div><div class="spark-bar" style="height:85%"></div>
+            <div class="spark-bar current" style="height:100%"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg Order Value</div>
+          <div class="stat-value" id="ov-avg">—</div>
+          <div class="stat-sub" id="ov-avg-sub">Loading…</div>
+          <div class="sparkline">
+            <div class="spark-bar" style="height:60%"></div><div class="spark-bar" style="height:45%"></div>
+            <div class="spark-bar" style="height:80%"></div><div class="spark-bar" style="height:55%"></div>
+            <div class="spark-bar" style="height:70%"></div><div class="spark-bar" style="height:65%"></div>
+            <div class="spark-bar current" style="height:90%"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Customers</div>
+          <div class="stat-value" id="ov-users">—</div>
+          <div class="stat-sub">Registered accounts</div>
+          <div class="sparkline">
+            <div class="spark-bar" style="height:20%"></div><div class="spark-bar" style="height:40%"></div>
+            <div class="spark-bar" style="height:40%"></div><div class="spark-bar" style="height:60%"></div>
+            <div class="spark-bar" style="height:60%"></div><div class="spark-bar" style="height:80%"></div>
+            <div class="spark-bar current" style="height:100%"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-value" id="ov-orders">—</div>
+          <div class="stat-sub">All time</div>
+          <div class="sparkline">
+            <div class="spark-bar" style="height:10%"></div><div class="spark-bar" style="height:30%"></div>
+            <div class="spark-bar" style="height:20%"></div><div class="spark-bar" style="height:50%"></div>
+            <div class="spark-bar" style="height:40%"></div><div class="spark-bar" style="height:60%"></div>
+            <div class="spark-bar current" style="height:80%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="stats-row-2">
+        <div class="mini-stat">
+          <div class="mini-stat-icon amber">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="mini-stat-body">
+            <div class="mini-stat-label">Top Customer Spend</div>
+            <div class="mini-stat-value" id="ov-top-spend">—</div>
+          </div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-icon green">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="mini-stat-body">
+            <div class="mini-stat-label">Fulfilment Rate</div>
+            <div class="mini-stat-value" id="ov-fulfil-rate">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="two-col-wide">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Best-Selling Products</span>
+            <span style="font-family:var(--mono);font-size:9px;color:var(--text-dim)">By revenue · All time</span>
+          </div>
+          <div class="card-body" id="bestsellers-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Top Customers</span>
+            <span style="font-family:var(--mono);font-size:9px;color:var(--text-dim)">By total spend</span>
+          </div>
+          <div class="card-body" id="top-customers-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ORDERS ══ -->
+    <section class="section" id="section-orders">
+      <div class="page-header">
+        <div><div class="page-eyebrow">Commerce</div><div class="page-heading">Orders</div></div>
+      </div>
+      <div class="table-toolbar">
+        <div class="filter-tabs" id="order-filter-tabs">
+          <div class="filter-tab active" data-filter="all">All <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="pending">Pending <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="confirmed">Confirmed <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="processing">Processing <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="shipped">Shipped <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="delivered">Delivered <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="cancelled">Cancelled <span class="filter-tab-count">—</span></div>
+        </div>
+        <div class="table-search">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search orders…" id="order-search" />
+        </div>
+      </div>
+      <div class="card">
+        <table><thead><tr>
+          <th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Tracking</th><th></th>
+        </tr></thead>
+        <tbody id="orders-tbody"><tr><td colspan="8"><div class="empty-state">Loading…</div></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══ PRODUCTS ══ -->
+    <section class="section" id="section-products">
+      <div class="page-header">
+        <div><div class="page-eyebrow">Catalogue</div><div class="page-heading">Products</div></div>
+        <div style="display:flex;gap:10px">
+          <button class="btn-secondary" onclick="exportProducts()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export
+          </button>
+          <button class="btn-primary" onclick="openProductModal()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Product
+          </button>
+        </div>
+      </div>
+
+      <div class="table-toolbar">
+        <div class="filter-tabs" id="product-filter-tabs">
+          <div class="filter-tab active" data-filter="all">All <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="tshirts">T-Shirts <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="shorts">Shorts <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="hats">Hats <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="inactive">Inactive <span class="filter-tab-count">—</span></div>
+        </div>
+        <div class="table-search">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search products…" id="product-search" />
+        </div>
+      </div>
+
+      <div id="product-grid-view" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:16px"></div>
+
+      <div class="card" id="product-table-view" style="display:none">
+        <table><thead><tr>
+          <th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Created</th><th></th>
+        </tr></thead>
+        <tbody id="products-tbody"></tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:12px;margin-top:-10px">
+        <button class="action-btn" id="view-grid-btn" onclick="setProductView('grid')" style="color:var(--accent2)">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Grid
+        </button>
+        <button class="action-btn" id="view-list-btn" onclick="setProductView('list')">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          List
+        </button>
+      </div>
+    </section>
+
+    <!-- ══ USERS ══ -->
+    <section class="section" id="section-users">
+      <div class="page-header">
+        <div><div class="page-eyebrow">Users</div><div class="page-heading">Customers &amp; Admins</div></div>
+      </div>
+      <div class="table-toolbar">
+        <div class="filter-tabs" id="user-filter-tabs">
+          <div class="filter-tab active" data-filter="all">All <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="admin">Admins <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="customer">Customers <span class="filter-tab-count">—</span></div>
+          <div class="filter-tab" data-filter="banned">Banned <span class="filter-tab-count">—</span></div>
+        </div>
+        <div class="table-search">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search users…" id="user-search" />
+        </div>
+      </div>
+      <div class="card">
+        <table><thead><tr>
+          <th>User</th><th>Role</th><th>Joined</th><th>Orders</th><th>Total Spend</th><th>Last Active</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="users-tbody"><tr><td colspan="8"><div class="empty-state">Loading…</div></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══ SETTINGS ══ -->
+    <section class="section" id="section-settings">
+      <div class="page-header">
+        <div><div class="page-eyebrow">System</div><div class="page-heading">Settings</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:2px;position:sticky;top:20px">
+          <div class="settings-nav-item active" onclick="switchSettings(this,'store')">Store Info</div>
+          <div class="settings-nav-item" onclick="switchSettings(this,'payments')">Payments</div>
+          <div class="settings-nav-item" onclick="switchSettings(this,'security')">Security</div>
+        </div>
+
+        <div>
+          <!-- Store Info -->
+          <div class="settings-panel active" id="settings-store">
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header"><span class="card-title">Store Information</span></div>
+              <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Store Name</label>
+                    <input class="form-input" id="s-store-name" value="Vintage808" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Store Email</label>
+                    <input class="form-input" id="s-store-email" type="email" value="hello@vintage808.co.za" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">Phone</label>
+                    <input class="form-input" id="s-store-phone" value="+27 11 000 0000" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Currency</label>
+                    <select class="form-select" id="s-currency">
+                      <option value="ZAR" selected>ZAR — South African Rand</option>
+                      <option value="USD">USD — US Dollar</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-field form-field--full">
+                  <label class="form-label">Store Address</label>
+                  <input class="form-input" id="s-store-addr" value="123 Juta St, Braamfontein, Johannesburg, 2001" />
+                </div>
+                <div>
+                  <button class="btn-primary" onclick="saveSettings('store')">Save Changes</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><span class="card-title">Store Logo & Branding</span></div>
+              <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+                <div class="upload-zone" id="logo-upload-zone" onclick="document.getElementById('logo-file').click()">
+                  <input type="file" id="logo-file" accept="image/*" style="display:none" onchange="previewLogo(this)" />
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--text-dim)"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-top:8px">Click to upload logo</div>
+                  <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);margin-top:4px">PNG, JPG, SVG — max 2MB</div>
+                </div>
+                <div id="logo-preview" style="display:none;align-items:center;gap:12px">
+                  <img id="logo-preview-img" style="height:48px;object-fit:contain;border:1px solid var(--border2);border-radius:var(--radius);padding:8px;background:var(--bg3)" />
+                  <button class="action-btn red" onclick="clearLogo()">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payments -->
+          <div class="settings-panel" id="settings-payments" style="display:none">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Payment Gateways</span></div>
+              <div style="padding:20px;display:flex;flex-direction:column;gap:16px">
+                <div class="gateway-row">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius)">
+                    <div style="display:flex;align-items:center;gap:10px">
+                      <div style="width:32px;height:32px;background:var(--accent-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--accent2)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                      </div>
+                      <div>
+                        <div style="font-size:13px;color:var(--text);font-weight:500">PayFast</div>
+                        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim)">Primary payment gateway</div>
+                      </div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="gw-payfast" checked onchange="toggleGateway('payfast',this.checked)" />
+                      <span class="toggle-track"></span>
+                    </label>
+                  </div>
+                  <div style="padding:14px 16px;background:var(--bg3);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius)">
+                    <div class="form-row">
+                      <div class="form-field">
+                        <label class="form-label">Merchant ID</label>
+                        <input class="form-input" id="s-pf-mid" type="password" placeholder="••••••••••" />
+                      </div>
+                      <div class="form-field">
+                        <label class="form-label">Merchant Key</label>
+                        <input class="form-input" id="s-pf-key" type="password" placeholder="••••••••••" />
+                      </div>
+                    </div>
+                    <div style="margin-top:10px">
+                      <label class="form-label" style="margin-bottom:6px;display:block">Environment</label>
+                      <select class="form-select" id="s-pf-env" style="width:200px">
+                        <option value="sandbox">Sandbox (Testing)</option>
+                        <option value="live" selected>Live</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <button class="btn-primary" onclick="saveSettings('payments')">Save Credentials</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div class="settings-panel" id="settings-security" style="display:none">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Change Password</span></div>
+              <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+                <div class="form-field form-field--full">
+                  <label class="form-label">Current Password</label>
+                  <input class="form-input" id="s-cur-pw" type="password" placeholder="••••••••" />
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label class="form-label">New Password</label>
+                    <input class="form-input" id="s-new-pw" type="password" placeholder="••••••••" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Confirm New Password</label>
+                    <input class="form-input" id="s-confirm-pw" type="password" placeholder="••••••••" />
+                  </div>
+                </div>
+                <div><button class="btn-primary" onclick="changePassword()">Update Password</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ══ OVERLAY ══ -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ══ ORDER DETAIL PANEL ══ -->
+<div class="panel" id="order-panel">
+  <div class="panel-header">
+    <div class="panel-header-left">
+      <div class="panel-label">Order Detail</div>
+      <div class="panel-title" id="op-id">—</div>
+    </div>
+    <button class="panel-close" onclick="closePanels()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="panel-body" id="op-body"></div>
+</div>
+
+<!-- ══ CUSTOMER PROFILE PANEL ══ -->
+<div class="panel" id="customer-panel">
+  <div class="panel-header">
+    <div class="panel-header-left">
+      <div class="panel-label">Customer Profile</div>
+      <div class="panel-title" id="cp-name">—</div>
+    </div>
+    <button class="panel-close" onclick="closePanels()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="panel-body" id="cp-body"></div>
+</div>
+
+<!-- ══ PRODUCT DETAIL PANEL ══ -->
+<div class="panel" id="product-panel">
+  <div class="panel-header">
+    <div class="panel-header-left">
+      <div class="panel-label">Product Detail</div>
+      <div class="panel-title" id="pp-name">—</div>
+    </div>
+    <button class="panel-close" onclick="closePanels()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="panel-body" id="pp-body"></div>
+</div>
+
+<!-- ══ FULFILLMENT MODAL ══ -->
+<div class="modal-overlay" id="fulfill-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div><div class="modal-title-sub">Fulfil Order</div><div class="modal-title" id="fm-order-id">—</div></div>
+      <button class="panel-close" onclick="closeFulfillModal()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="fm-status">
+            <option value="confirmed">Confirmed</option>
+            <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Courier</label>
+          <select class="form-select" id="fm-courier">
+            <option value="">— Select —</option>
+            <option value="Courier Guy">The Courier Guy</option>
+            <option value="DHL">DHL Express</option>
+            <option value="Fastway">Fastway</option>
+            <option value="PostNet">PostNet</option>
+            <option value="SAPO">SA Post Office</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Tracking Number</label>
+          <input class="form-input" id="fm-tracking" type="text" placeholder="e.g. TG49182830" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Est. Delivery Date</label>
+          <input class="form-input" id="fm-eta" type="date" />
+        </div>
+      </div>
+      <div class="form-field form-field--full">
+        <label class="form-label">Internal Note (optional)</label>
+        <input class="form-input" id="fm-note" type="text" placeholder="e.g. left with neighbour…" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeFulfillModal()">Cancel</button>
+      <button class="btn-primary" onclick="submitFulfillment()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Save Fulfilment
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRODUCT MODAL ══ -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal" style="max-width:680px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column">
+    <div class="modal-header">
+      <div><div class="modal-title-sub" id="pm-subtitle">New Product</div><div class="modal-title" id="pm-title">Add Product</div></div>
+      <button class="panel-close" onclick="closeProductModal()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" style="overflow-y:auto;flex:1">
+      <div>
+        <div class="form-label" style="margin-bottom:8px">Product Images</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap" id="pm-images-preview"></div>
+        <div class="upload-zone" style="margin-top:8px" onclick="document.getElementById('pm-images-input').click()">
+          <input type="file" id="pm-images-input" accept="image/*" multiple style="display:none" onchange="handleProductImages(this)" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--text-dim)"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-top:8px">Drag & drop or click — multiple images supported</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field form-field--full">
+          <label class="form-label">Product Name</label>
+          <input class="form-input" id="pm-name" placeholder="e.g. Classic Logo Tee" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Category</label>
+          <select class="form-select" id="pm-category">
+            <option value="tshirts">T-Shirts</option>
+            <option value="shorts">Shorts</option>
+            <option value="hats">Hats</option>
+            <option value="accessories">Accessories</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="pm-status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive (Draft)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Price (R)</label>
+          <input class="form-input" id="pm-price" type="number" min="0" step="0.01" placeholder="0.00" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Compare At Price (R)</label>
+          <input class="form-input" id="pm-compare-price" type="number" min="0" step="0.01" placeholder="Optional — shows as strikethrough" />
+        </div>
+      </div>
+      <div class="form-field form-field--full">
+        <label class="form-label">Featured on Homepage</label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:6px">
+          <input type="checkbox" id="pm-featured" style="width:16px;height:16px;accent-color:var(--accent2)" />
+          <span style="font-size:13px;color:var(--text2)">Show this product on the homepage</span>
+        </label>
+      </div>
+      <div class="form-field form-field--full">
+        <label class="form-label">Description</label>
+        <textarea class="form-input" id="pm-description" rows="3" placeholder="Product description…" style="resize:vertical;min-height:72px"></textarea>
+      </div>
+      <div>
+        <div class="form-label" style="margin-bottom:8px">Sizes & Stock</div>
+        <div id="pm-sizes-list" style="display:flex;flex-direction:column;gap:8px"></div>
+        <button class="action-btn" style="margin-top:8px" onclick="addSizeRow()">+ Add Size</button>
+      </div>
+      <div class="form-field form-field--full">
+        <label class="form-label">Tags (comma separated)</label>
+        <input class="form-input" id="pm-tags" placeholder="e.g. streetwear, summer, oversized" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeProductModal()">Cancel</button>
+      <button class="btn-primary" id="pm-save-btn" onclick="saveProduct()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Save Product
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="./admin.js"></script>
+</body>
+</html>

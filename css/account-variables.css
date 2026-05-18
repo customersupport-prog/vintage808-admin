@@ -1,0 +1,13 @@
+/* ── Variables ── */
+:root {
+  --acc-bg       : #f0ede8;
+  --acc-white    : #ffffff;
+  --acc-black    : #0f0f0f;
+  --acc-mid      : #888880;
+  --acc-sand     : #e0dbd2;
+  --acc-green    : #166534;
+  --acc-green-bg : #dcfce7;
+  --acc-red      : #b91c1c;
+  --acc-red-bg   : #fef2f2;
+  --acc-radius   : 3px;
+}
